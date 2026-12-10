@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span><span>Campus<span class="accent-text">Portal</span></span></div>
+    <div class="top-note">Student Enrollment · Academic Year 2026–27</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Student Registration Form</h1>
+      <p>Join our student community. Complete your details to begin registration.</p>
+    </section>
+
+    <section class="card">
+      <div id="formView">
+      <form id="registrationForm">
+        <h2 class="section-heading">Personal information</h2>
+        <div class="grid">
+          <div class="field full">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required minlength="2">
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required>
+            <p class="hint">Enter a 10-digit mobile number.</p>
+          </div>
+          <div class="field">
+            <label for="dob">Date of Birth</label>
+            <input id="dob" name="dob" type="date" required>
+          </div>
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="" disabled selected>Select Gender</option>
+              <option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <h2 class="section-heading academic-heading">Academic information</h2>
+        <div class="grid">
+          <div class="field full">
+            <label for="course">Course</label>
+            <select id="course" name="course" required>
+              <option value="" disabled selected>Select Course</option>
+              <option>Computer Science & Engineering</option>
+              <option>Information Science & Engineering</option>
+              <option>Electronics & Communication Engineering</option>
+              <option>Electrical & Electronics Engineering</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" placeholder="Enter your complete address" autocomplete="street-address" required></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Submit Registration <span aria-hidden="true">→</span></button>
+          <p class="privacy">By submitting, you confirm that the information provided is accurate.</p>
+          <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+      </div>
+      <section id="successView" class="success-state" aria-live="polite" aria-hidden="true">
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <div class="success-kicker">Details checked · All set</div>
+        <h2>That’s a great first step.</h2>
+        <p class="success-copy">Your registration details have been completed successfully. Take a moment to review the summary below.</p>
+        <div class="receipt">
+          <div class="receipt-item"><span class="receipt-label">Student name</span><span class="receipt-value" id="summaryName">—</span></div>
+          <div class="receipt-item"><span class="receipt-label">Course</span><span class="receipt-value" id="summaryCourse">—</span></div>
+          <div class="receipt-item"><span class="receipt-label">Email address</span><span class="receipt-value" id="summaryEmail">—</span></div>
+          <div class="receipt-item"><span class="receipt-label">Phone number</span><span class="receipt-value" id="summaryPhone">—</span></div>
+        </div>
+        <p class="success-note">This demo has validated your form in the browser. To securely save registrations and send confirmations, connect the form to a backend.</p>
+        <button type="button" id="anotherStudent" class="secondary-button">Register another student <span aria-hidden="true">↗</span></button>
+        <div class="success-footer">THANK YOU FOR CHOOSING CAMPUSPORTAL</div>
+      </section>
+    </section>
+    <footer>© 2026 CampusPortal · Student Registration</footer>
+  </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
